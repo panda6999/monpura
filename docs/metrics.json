@@ -1,0 +1,55 @@
+{
+ "test_comments": 2272,
+ "train_comments": 18395,
+ "features": 24000,
+ "macro_f1": {
+  "model": 0.493,
+  "words_only": 0.472,
+  "always_yes": 0.308,
+  "random": 0.19
+ },
+ "per_emotion": {
+  "Love": {
+   "f1": 0.472,
+   "precision": 0.406,
+   "recall": 0.564,
+   "train_examples": 3779,
+   "test_examples": 388
+  },
+  "Joy": {
+   "f1": 0.662,
+   "precision": 0.584,
+   "recall": 0.763,
+   "train_examples": 8292,
+   "test_examples": 856
+  },
+  "Surprise": {
+   "f1": 0.36,
+   "precision": 0.298,
+   "recall": 0.456,
+   "train_examples": 847,
+   "test_examples": 147
+  },
+  "Anger": {
+   "f1": 0.663,
+   "precision": 0.704,
+   "recall": 0.626,
+   "train_examples": 4569,
+   "test_examples": 607
+  },
+  "Sadness": {
+   "f1": 0.526,
+   "precision": 0.474,
+   "recall": 0.589,
+   "train_examples": 3540,
+   "test_examples": 548
+  },
+  "Fear": {
+   "f1": 0.275,
+   "precision": 0.439,
+   "recall": 0.2,
+   "train_examples": 279,
+   "test_examples": 90
+  }
+ }
+}

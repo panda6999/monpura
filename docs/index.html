@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Monpura Bangla emotion reader</title>
+<meta name="description" content="Write in Bangla and see which emotions a machine learning model finds, word by word. Runs entirely in your browser.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@500;700;800&family=Hind+Siliguri:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="read">
+  <div class="wrap top"><a class="logo" href="#read">মনপুরা <span>Monpura</span></a><nav><a href="#diary">Diary</a><a href="#how">How it works</a></nav></div>
+  <div class="wrap stage">
+    <div class="say">
+      <h1>Write in Bangla. See what it feels.</h1>
+      <label for="text">আজ কেমন লাগছে? How do you feel today?</label>
+      <textarea id="text" lang="bn" rows="3" maxlength="600" spellcheck="false">মনটা খুব খারাপ, কিছুই ভালো লাগছে না</textarea>
+      <div id="tries" class="pills"></div>
+    </div>
+    <div class="face"><svg id="mon" viewBox="0 0 400 380" role="img" aria-labelledby="mood"></svg><p id="mood" role="status"></p></div>
+  </div>
+</header>
+
+<main>
+<section class="wrap result">
+  <div><h2>Which words did it</h2><p id="words" lang="bn"></p><p class="note" id="hint"></p></div>
+  <div><h2>All six emotions</h2><div id="bars"></div><button id="save" class="btn" type="button">Save to my diary</button><p class="note" id="said" role="status"></p></div>
+</section>
+
+<section class="ink" id="diary"><div class="wrap">
+  <h2>My mood diary</h2>
+  <p>Saved only in this browser. Nothing you write is sent anywhere.</p>
+  <div id="days"></div><ul id="notes"></ul>
+  <p class="care">This is a language experiment, not a health tool. If things feel heavy, please talk to someone you trust, or <a href="https://findahelpline.com">find a helpline in your country</a>.</p>
+</div></section>
+
+<section class="wrap" id="how">
+  <h2>How it works</h2>
+  <div class="two">
+    <div><p>The model learned from 18,395 public Bangla comments that people had labelled by hand, from the <a href="https://aclanthology.org/2022.aacl-short.17/">EmoNoBa dataset</a>.</p>
+    <p>It looks at words, pairs of words, and short runs of letters inside them, so it can still cope with many spellings and word endings. Each piece pushes towards or away from an emotion. The colours above show those pushes.</p>
+    <p>It often gets things wrong. Sarcasm, mixed feelings and rare emotions are hard, and it saw only 279 examples of fear.</p></div>
+    <div><h3>Test on 2,272 comments it had never seen</h3><div id="scores"></div><p class="note">F1-score, where 1.00 is perfect. The average is <b id="avg"></b>, compared with <b id="rand"></b> for guessing at random.</p></div>
+  </div>
+  <div class="find"><h3>A labelling error we found on the way</h3><p>In the files we used, comments full of grief were marked as anger, and comments full of outrage were marked as sadness. The two column names appear to be swapped.</p>
+  <div class="swap"><div><b>Comments with grief words</b><i style="--w:73%">73% marked anger</i><i style="--w:7%" class="out">7% marked sadness</i></div><div><b>Comments with outrage words</b><i style="--w:14%" class="out">14% marked anger</i><i style="--w:88%">88% marked sadness</i></div></div>
+  <p>Monpura corrects this before training. The check is in <code>train/check_labels.py</code>, so anyone can repeat it.</p></div>
+</section>
+</main>
+<footer><div class="wrap"><p>Project by <a href="https://mdhabibulbashar.netlify.app">Md Habibul Bashar</a>. Data: EmoNoBa (Islam et al., 2022), CC BY 4.0.</p><p><a href="https://github.com/panda6999/monpura">Source code on GitHub</a></p></div></footer>
+<script src="model.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
