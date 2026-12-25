@@ -2,7 +2,7 @@
 
 **Write in Bangla and see which emotions a machine learning model finds, word by word.**
 
-**Try it:** https://panda6999.github.io/monpura/
+**Try it:** https://habibulbashar-dev.github.io/monpura/
 
 ![Monpura reading a happy sentence](docs/preview.png)
 
